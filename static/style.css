@@ -19,7 +19,7 @@ body {
 }
 
 body {
-    font-family: 'Segoe UI', Arial, sans-serif;
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
     line-height: 1.65;
     background-color: var(--bg);
     color: var(--text);
@@ -30,6 +30,10 @@ body {
 
 .center {
     text-align: center !important;
+}
+
+.nowrap {
+    white-space: nowrap;
 }
 
 .post img {
@@ -77,7 +81,7 @@ nav .nav-content {
     justify-content: space-between;
     align-items: center;
     width: 100%;
-    max-width: 760px;
+    max-width: 860px;
 }
 
 nav .brand {
@@ -86,14 +90,9 @@ nav .brand {
     text-decoration: none;
 }
 
-nav .logo {
-    height: 64px;
-    margin: 0 18px 0 0;
-    border-radius: 50%;
-}
-
 nav .blog-title {
     font-size: 26px;
+    font-weight: 700;
     color: white;
     margin: 0;
 }
@@ -123,12 +122,13 @@ nav .nav-links a:hover {
 main {
     display: flex;
     justify-content: center;
+    align-items: flex-start;
     padding: 30px 20px;
     flex: 1 0 auto;
 }
 
 .content {
-    max-width: 760px;
+    max-width: 860px;
     width: 100%;
     background: var(--surface);
     padding: 32px;
@@ -206,7 +206,6 @@ main {
 }
 
 .post p {
-    text-align: justify;
     margin-bottom: 15px;
 }
 
@@ -216,6 +215,26 @@ main {
     margin: 20px 0;
     margin-left: auto;
     margin-right: auto;
+}
+
+.about-intro {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    margin-bottom: 28px;
+}
+
+.about-intro__text {
+    flex: 1;
+    min-width: 0;
+}
+
+.post img.about-photo {
+    flex: none;
+    width: 200px;
+    margin: 0;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
 }
 
 a {
@@ -244,10 +263,6 @@ a:hover {
         flex-direction: column;
     }
 
-    nav .logo {
-        margin: 10px 0;
-    }
-
     nav .blog-title {
         font-size: 22px;
     }
@@ -267,12 +282,22 @@ a:hover {
         flex-direction: column;
         gap: 2px;
     }
+
+    .about-intro {
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .post img.about-photo {
+        width: 60%;
+    }
 }
 
 pre {
     padding: 0.5em 0.75em;
     border-radius: 8px;
     font-size: 16px;
+    overflow-x: auto;
 }
 
 .post table {
@@ -283,4 +308,89 @@ pre {
 .post td {
     padding: 0.35em 1em;
     border-bottom: 1px solid var(--border);
+}
+
+/* compare shortcode: two code snippets side by side */
+.compare {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 12px;
+    margin: 1em 0;
+}
+
+.compare--wide {
+    width: min(1200px, calc(100vw - 40px));
+    box-sizing: border-box;
+    padding: 20px;
+    background: var(--surface);
+    border-radius: 12px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.08);
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.compare__side {
+    margin: 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+}
+
+.compare__side figcaption {
+    align-self: flex-start;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--accent-dark);
+    background: var(--accent-soft);
+    padding: 1px 12px;
+    border-radius: 6px 6px 0 0;
+    margin-bottom: 0;
+}
+
+.compare__side pre {
+    margin: 0;
+    border-top-left-radius: 0;
+    overflow-x: auto;
+    font-size: 14px;
+    flex: 1;
+    box-sizing: border-box;
+}
+
+@media (max-width: 700px) {
+    .compare {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .compare--wide {
+        width: auto;
+        padding: 0;
+        box-shadow: none;
+        left: 0;
+        transform: none;
+    }
+}
+
+.compare--single {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+/* max_width argument: ruler at N columns, text past it is tinted.
+   Drawn on <code> (not <pre>, which carries the theme's inline background)
+   and sized to the full scroll width, so the marking scrolls with the text. */
+.compare--limit .compare__side pre {
+    display: flex;
+    padding: 0 0 0 0.75em;
+}
+
+.compare--limit .compare__side pre code {
+    flex: 1 0 auto;
+    width: max-content;
+    padding: 0.5em 0.75em 0.5em 0;
+    background-image: linear-gradient(to right,
+        transparent var(--code-limit),
+        rgba(255, 80, 80, 0.7) var(--code-limit),
+        rgba(255, 80, 80, 0.7) calc(var(--code-limit) + 1px),
+        rgba(255, 80, 80, 0.18) calc(var(--code-limit) + 1px));
 }

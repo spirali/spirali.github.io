@@ -1,8 +1,14 @@
 {% extends "base.html" %}
 
 {% block content %}
+{#- The photo sits beside the text before the first heading; the rest follows in full width. -#}
+{%- set parts = section.content | split(pat="<h2") %}
 <div class="post">
     <h1 class="title">{{ section.title | safe }}</h1>
-    {{ section.content | safe }}
+    <div class="about-intro">
+        <img src="{{ get_url(path='ada.jpg') }}" alt="Photo of Ada" class="about-photo" width="200" height="250">
+        <div class="about-intro__text">{{ parts | first | safe }}</div>
+    </div>
+    {%- for part in parts %}{% if not loop.first %}<h2{{ part | safe }}{% endif %}{% endfor %}
 </div>
 {% endblock content %}

@@ -51,9 +51,9 @@ My first instinct was to try a **b-level** scheduler. It turned out to be quite 
 
 For every task, we compute its "b-level" (bottom level): the length of the longest chain of tasks that still needs to run *after* it, following the dependency graph, all the way to the end of the build. In other words:
 
-{% katex(block=true) %}
+{% <katex block={true}> %}
 \text{blevel}(t) = \text{duration}(t) + \max_{t' \in \text{children}(t)} \text{blevel}(t')
-{% end %}
+{% </katex> %}
 
 (with `blevel(t) = duration(t)` for a task with no children). Whenever a worker becomes free, the scheduler picks the ready task with the highest b-level. The idea is simple: prioritize tasks that are on, or close to, the critical path, since delaying them delays everything that depends on them.
 
@@ -86,9 +86,9 @@ The whole approach has one obvious problem: it assumes we know each task's execu
 
 So, how sensitive is b-level to wrong estimates of durations? To test that, I gave the scheduler a noisy "assumed" duration for every task instead of the real one:
 
-{% katex(block=true) %}
+{% <katex block={true}> %}
 \text{assumed}(t) = \text{real}(t) + \mathcal{N}\left(0,\ \sigma \cdot \text{real}(t)\right)
-{% end %}
+{% </katex> %}
 
 The scheduler makes all of its decisions based on `assumed`, but the simulation still advances time using the task's real, recorded duration; exactly like a real build would behave if our time estimates were off. I tried three noise levels: σ=10% (a reasonably calibrated estimate), σ=30% (fairly rough), and σ=60% (not much better than a guess), each repeated 10&nbsp;000 times per project.
 
