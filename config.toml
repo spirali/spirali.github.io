@@ -1,6 +1,9 @@
 # The URL the site will be built for
 base_url = "https://spirali.github.io/"
 
+title = "Ada's Blog"
+description = "Ada's blog about tool building, Rust, and distributed computing."
+
 # Whether to automatically compile all Sass files in the sass directory
 compile_sass = false
 
@@ -12,7 +15,3 @@ build_search_index = true
 # Theme can be customised via `theme` or `light_theme`/`dark_theme` (see Zola docs)
 theme = "github-dark"
 style = "inline"
-
-[extra]
-# Put all your custom variables here
-katex_enable = true

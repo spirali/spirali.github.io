@@ -1,0 +1,46 @@
+{% component katex(block = false) %}
+<script type="math/tex{% if block %};mode=display{% endif %}">{{ body | safe }}</script>
+{% endcomponent katex %}
+
+{% component tone_player(nth, cfg) %}
+<div id="tplayer-{{ nth }}"></div>
+<script>
+createToneWidget("tplayer-{{ nth }}", {{ cfg | safe }});
+</script>
+{% endcomponent tone_player %}
+
+{% component compare(left = "Before", right = "After", wide = false, max_width = 0) %}
+{%- set parts = body | split(pat="\n===\n") -%}
+<div class="compare{% if wide %} compare--wide{% endif %}{% if max_width > 0 %} compare--limit" style="--code-limit: {{ max_width }}ch{% endif %}">
+    <figure class="compare__side">
+        <figcaption>{{ left }}</figcaption>
+        {{ parts | first | trim | markdown | safe }}
+    </figure>
+    <figure class="compare__side">
+        <figcaption>{{ right }}</figcaption>
+        {{ parts | last | trim | markdown | safe }}
+    </figure>
+</div>
+{% endcomponent compare %}
+
+{% component code_tab(label = "Code", max_width = 0) %}
+<div class="compare compare--single{% if max_width > 0 %} compare--limit" style="--code-limit: {{ max_width }}ch{% endif %}">
+    <figure class="compare__side">
+        <figcaption>{{ label }}</figcaption>
+        {{ body | trim | markdown | safe }}
+    </figure>
+</div>
+{% endcomponent code_tab %}
+
+{% component post_list(pages) %}
+<ul class="post-list">
+    {% for page in pages %}
+    {% if not page.extra?.my_draft %}
+    <li class="post-list__item">
+        <a href="{{ page.permalink | safe }}">{{ page.title | safe }}</a>
+        {% if page.date %}<span class="post-list__date">{{ page.date | date(format="%B %-d, %Y") }}</span>{% endif %}
+    </li>
+    {% endif %}
+    {% endfor %}
+</ul>
+{% endcomponent post_list %}

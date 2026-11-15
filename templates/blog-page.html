@@ -2,7 +2,7 @@
 
 {% block content %}
 <div class="post">
-    {%- if page.extra.my_draft -%}
+    {%- if page.extra?.my_draft -%}
     <p class="draft-notice">⚠ This text is <strong>draft</strong>.</p>
     {%- endif -%}
     <h1 class="title">

@@ -1,10 +1,9 @@
 {% extends "base.html" %}
-{% import "macros.html" as macros %}
 
 {% block content %}
 <h1 class="title">
     {{ section.title }}
 </h1>
 <!-- If you are using pagination, section.pages will be empty. You need to use the paginator object -->
-{{ macros::post_list(pages=section.pages) }}
+{{ <post_list pages={section.pages} /> }}
 {% endblock content %}
