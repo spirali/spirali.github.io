@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test: comparing code formatting · Ada&#39;s Blog</title>
+    <meta name="description" content="Ada&#39;s blog about tool building, Rust, and distributed computing.">
+    <meta property="og:title" content="Test: comparing code formatting">
+    <meta property="og:description" content="Ada&#39;s blog about tool building, Rust, and distributed computing.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://spirali.github.io/blog/test_compare/">
+    <meta property="og:site_name" content="Ada&#39;s Blog">
+    <link rel="stylesheet" href="https://spirali.github.io/style.css"></head>
+
+<body>
+    <header>
+        <nav>
+            <div class="nav-content">
+                <a href="/" class="brand">
+                    <span class="blog-title">Ada&#39;s Blog</span>
+                </a>
+                <ul class="nav-links">
+                    <li><a href="/">About</a></li>
+                    <li><a href="/blog/">Posts</a></li>
+                    <li><a href="https://github.com/spirali">Github</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <div class="content">
+            
+<div class="post"><p class="draft-notice">⚠ This text is <strong>draft</strong>.</p><h1 class="title">
+        Test: comparing code formatting
+    </h1>
+    <p class="subtitle">October 19, 2026</p>
+    <p>This is an artificial post demonstrating the <code>compare</code> shortcode. Two snippets are shown side by side, each with its own syntax highlighting.</p>
+<h2 id="default-width">Default width</h2>
+<p>The snippets are separated by a line containing only <code>===</code>.</p>
+<div class="compare">
+    <figure class="compare__side">
+        <figcaption>Dense</figcaption>
+        <pre class="giallo" style="color: #E1E4E8; background-color: #24292E;" ><code data-lang="rust"><span class="giallo-l"><span style="color: #F97583;">fn</span><span style="color: #B392F0;"> area</span><span>(w</span><span style="color: #F97583;">:</span><span style="color: #B392F0;">u32</span><span>,h</span><span style="color: #F97583;">:</span><span style="color: #B392F0;">u32</span><span>)</span><span style="color: #F97583;">-&gt;</span><span style="color: #B392F0;">u32</span><span>{</span><span style="color: #F97583;">if</span><span> w</span><span style="color: #F97583;">==</span><span style="color: #79B8FF;">0</span><span style="color: #F97583;">||</span><span>h</span><span style="color: #F97583;">==</span><span style="color: #79B8FF;">0</span><span>{</span><span style="color: #F97583;">return</span><span style="color: #79B8FF;"> 0</span><span>;}w</span><span style="color: #F97583;">*</span><span>h}</span></span></code></pre>
+    </figure>
+    <figure class="compare__side">
+        <figcaption>Spread out</figcaption>
+        <pre class="giallo" style="color: #E1E4E8; background-color: #24292E;" ><code data-lang="rust"><span class="giallo-l"><span style="color: #F97583;">fn</span><span style="color: #B392F0;"> area</span><span>(w</span><span style="color: #F97583;">:</span><span style="color: #B392F0;"> u32</span><span>, h</span><span style="color: #F97583;">:</span><span style="color: #B392F0;"> u32</span><span>)</span><span style="color: #F97583;"> -&gt;</span><span style="color: #B392F0;"> u32</span><span> {</span></span>
+<span class="giallo-l"><span style="color: #F97583;">    if</span><span> w</span><span style="color: #F97583;"> ==</span><span style="color: #79B8FF;"> 0</span><span style="color: #F97583;"> ||</span><span> h</span><span style="color: #F97583;"> ==</span><span style="color: #79B8FF;"> 0</span><span> {</span></span>
+<span class="giallo-l"><span style="color: #F97583;">        return</span><span style="color: #79B8FF;"> 0</span><span>;</span></span>
+<span class="giallo-l"><span>    }</span></span>
+<span class="giallo-l"><span>    w</span><span style="color: #F97583;"> *</span><span> h</span></span>
+<span class="giallo-l"><span>}</span></span></code></pre>
+    </figure>
+</div>
+<p>Longer lines scroll horizontally inside their own column:</p>
+<div class="compare">
+    <figure class="compare__side">
+        <figcaption>One line</figcaption>
+        <pre class="giallo" style="color: #E1E4E8; background-color: #24292E;" ><code data-lang="rust"><span class="giallo-l"><span style="color: #F97583;">let</span><span> total</span><span style="color: #F97583;"> =</span><span> items</span><span style="color: #F97583;">.</span><span style="color: #B392F0;">iter</span><span>()</span><span style="color: #F97583;">.</span><span style="color: #B392F0;">filter</span><span>(</span><span style="color: #F97583;">|</span><span>i</span><span style="color: #F97583;">|</span><span> i</span><span style="color: #F97583;">.</span><span>active </span><span style="color: #F97583;">&amp;&amp;</span><span> i</span><span style="color: #F97583;">.</span><span>price</span><span style="color: #F97583;"> &gt;</span><span style="color: #79B8FF;"> 0</span><span>)</span><span style="color: #F97583;">.</span><span style="color: #B392F0;">map</span><span>(</span><span style="color: #F97583;">|</span><span>i</span><span style="color: #F97583;">|</span><span> i</span><span style="color: #F97583;">.</span><span>price </span><span style="color: #F97583;">*</span><span> i</span><span style="color: #F97583;">.</span><span>count)</span><span style="color: #F97583;">.</span><span style="color: #B392F0;">sum</span><span style="color: #F97583;">::</span><span>&lt;</span><span style="color: #B392F0;">u64</span><span>&gt;();</span></span></code></pre>
+    </figure>
+    <figure class="compare__side">
+        <figcaption>Wrapped</figcaption>
+        <pre class="giallo" style="color: #E1E4E8; background-color: #24292E;" ><code data-lang="rust"><span class="giallo-l"><span style="color: #F97583;">let</span><span> total</span><span style="color: #F97583;"> =</span><span> items</span></span>
+<span class="giallo-l"><span style="color: #F97583;">    .</span><span style="color: #B392F0;">iter</span><span>()</span></span>
+<span class="giallo-l"><span style="color: #F97583;">    .</span><span style="color: #B392F0;">filter</span><span>(</span><span style="color: #F97583;">|</span><span>i</span><span style="color: #F97583;">|</span><span> i</span><span style="color: #F97583;">.</span><span>active </span><span style="color: #F97583;">&amp;&amp;</span><span> i</span><span style="color: #F97583;">.</span><span>price</span><span style="color: #F97583;"> &gt;</span><span style="color: #79B8FF;"> 0</span><span>)</span></span>
+<span class="giallo-l"><span style="color: #F97583;">    .</span><span style="color: #B392F0;">map</span><span>(</span><span style="color: #F97583;">|</span><span>i</span><span style="color: #F97583;">|</span><span> i</span><span style="color: #F97583;">.</span><span>price </span><span style="color: #F97583;">*</span><span> i</span><span style="color: #F97583;">.</span><span>count)</span></span>
+<span class="giallo-l"><span style="color: #F97583;">    .</span><span style="color: #B392F0;">sum</span><span style="color: #F97583;">::</span><span>&lt;</span><span style="color: #B392F0;">u64</span><span>&gt;();</span></span></code></pre>
+    </figure>
+</div>
+<p>With <code>max_width={40}</code> a ruler is drawn at column 40 and everything past it is tinted:</p>
+<div class="compare compare--limit" style="--code-limit: 40ch">
+    <figure class="compare__side">
+        <figcaption>One line</figcaption>
+        <pre class="giallo" style="color: #E1E4E8; background-color: #24292E;" ><code data-lang="rust"><span class="giallo-l"><span style="color: #F97583;">let</span><span> total</span><span style="color: #F97583;"> =</span><span> items</span><span style="color: #F97583;">.</span><span style="color: #B392F0;">iter</span><span>()</span><span style="color: #F97583;">.</span><span style="color: #B392F0;">filter</span><span>(</span><span style="color: #F97583;">|</span><span>i</span><span style="color: #F97583;">|</span><span> i</span><span style="color: #F97583;">.</span><span>active </span><span style="color: #F97583;">&amp;&amp;</span><span> i</span><span style="color: #F97583;">.</span><span>price</span><span style="color: #F97583;"> &gt;</span><span style="color: #79B8FF;"> 0</span><span>)</span><span style="color: #F97583;">.</span><span style="color: #B392F0;">map</span><span>(</span><span style="color: #F97583;">|</span><span>i</span><span style="color: #F97583;">|</span><span> i</span><span style="color: #F97583;">.</span><span>price </span><span style="color: #F97583;">*</span><span> i</span><span style="color: #F97583;">.</span><span>count)</span><span style="color: #F97583;">.</span><span style="color: #B392F0;">sum</span><span style="color: #F97583;">::</span><span>&lt;</span><span style="color: #B392F0;">u64</span><span>&gt;();</span></span></code></pre>
+    </figure>
+    <figure class="compare__side">
+        <figcaption>Wrapped</figcaption>
+        <pre class="giallo" style="color: #E1E4E8; background-color: #24292E;" ><code data-lang="rust"><span class="giallo-l"><span style="color: #F97583;">let</span><span> total</span><span style="color: #F97583;"> =</span><span> items</span></span>
+<span class="giallo-l"><span style="color: #F97583;">    .</span><span style="color: #B392F0;">iter</span><span>()</span></span>
+<span class="giallo-l"><span style="color: #F97583;">    .</span><span style="color: #B392F0;">filter</span><span>(</span><span style="color: #F97583;">|</span><span>i</span><span style="color: #F97583;">|</span><span> i</span><span style="color: #F97583;">.</span><span>active </span><span style="color: #F97583;">&amp;&amp;</span><span> i</span><span style="color: #F97583;">.</span><span>price</span><span style="color: #F97583;"> &gt;</span><span style="color: #79B8FF;"> 0</span><span>)</span></span>
+<span class="giallo-l"><span style="color: #F97583;">    .</span><span style="color: #B392F0;">map</span><span>(</span><span style="color: #F97583;">|</span><span>i</span><span style="color: #F97583;">|</span><span> i</span><span style="color: #F97583;">.</span><span>price </span><span style="color: #F97583;">*</span><span> i</span><span style="color: #F97583;">.</span><span>count)</span></span>
+<span class="giallo-l"><span style="color: #F97583;">    .</span><span style="color: #B392F0;">sum</span><span style="color: #F97583;">::</span><span>&lt;</span><span style="color: #B392F0;">u64</span><span>&gt;();</span></span></code></pre>
+    </figure>
+</div>
+<h2 id="single-column">Single column</h2>
+<p>The <code>code_tab</code> shortcode gives one snippet the same labelled look:</p>
+<div class="compare compare--single">
+    <figure class="compare__side">
+        <figcaption>main.rs</figcaption>
+        <pre class="giallo" style="color: #E1E4E8; background-color: #24292E;" ><code data-lang="rust"><span class="giallo-l"><span style="color: #F97583;">fn</span><span style="color: #B392F0;"> main</span><span>() {</span></span>
+<span class="giallo-l"><span style="color: #B392F0;">    println!</span><span>(</span><span style="color: #9ECBFF;">&quot;Hello!&quot;</span><span>);</span></span>
+<span class="giallo-l"><span>}</span></span></code></pre>
+    </figure>
+</div>
+<p>It takes <code>max_width</code> too:</p>
+<div class="compare compare--single compare--limit" style="--code-limit: 30ch">
+    <figure class="compare__side">
+        <figcaption>main.rs</figcaption>
+        <pre class="giallo" style="color: #E1E4E8; background-color: #24292E;" ><code data-lang="rust"><span class="giallo-l"><span style="color: #F97583;">fn</span><span style="color: #B392F0;"> main</span><span>() {</span></span>
+<span class="giallo-l"><span style="color: #B392F0;">    println!</span><span>(</span><span style="color: #9ECBFF;">&quot;Hello, this line is too long!&quot;</span><span>);</span></span>
+<span class="giallo-l"><span>}</span></span></code></pre>
+    </figure>
+</div>
+<h2 id="wide-variant">Wide variant</h2>
+<p>With <code>wide=true</code> the block breaks out of the text column (on narrow screens it stacks vertically).</p>
+<div class="compare compare--wide">
+    <figure class="compare__side">
+        <figcaption>Python, before</figcaption>
+        <pre class="giallo" style="color: #E1E4E8; background-color: #24292E;" ><code data-lang="python"><span class="giallo-l"><span style="color: #F97583;">def</span><span style="color: #B392F0;"> process</span><span>(data, verbose</span><span style="color: #F97583;"> =</span><span style="color: #79B8FF;"> False</span><span>, retries</span><span style="color: #F97583;">=</span><span style="color: #79B8FF;">3</span><span>):</span></span>
+<span class="giallo-l"><span>    result</span><span style="color: #F97583;"> =</span><span> [ x</span><span style="color: #F97583;">*</span><span style="color: #79B8FF;">2</span><span style="color: #F97583;"> for</span><span> x</span><span style="color: #F97583;"> in</span><span> data</span><span style="color: #F97583;"> if</span><span> x</span><span style="color: #F97583;">&gt;</span><span style="color: #79B8FF;">0</span><span> ]</span></span>
+<span class="giallo-l"><span style="color: #F97583;">    if</span><span> verbose:</span><span style="color: #79B8FF;"> print</span><span>(</span><span style="color: #9ECBFF;">&quot;done&quot;</span><span>,</span><span style="color: #79B8FF;"> len</span><span>(result))</span></span>
+<span class="giallo-l"><span style="color: #F97583;">    return</span><span> result</span></span></code></pre>
+    </figure>
+    <figure class="compare__side">
+        <figcaption>Python, after</figcaption>
+        <pre class="giallo" style="color: #E1E4E8; background-color: #24292E;" ><code data-lang="python"><span class="giallo-l"><span style="color: #F97583;">def</span><span style="color: #B392F0;"> process</span><span>(data, verbose</span><span style="color: #F97583;">=</span><span style="color: #79B8FF;">False</span><span>, retries</span><span style="color: #F97583;">=</span><span style="color: #79B8FF;">3</span><span>):</span></span>
+<span class="giallo-l"><span>    result</span><span style="color: #F97583;"> =</span><span> [x</span><span style="color: #F97583;"> *</span><span style="color: #79B8FF;"> 2</span><span style="color: #F97583;"> for</span><span> x</span><span style="color: #F97583;"> in</span><span> data</span><span style="color: #F97583;"> if</span><span> x</span><span style="color: #F97583;"> &gt;</span><span style="color: #79B8FF;"> 0</span><span>]</span></span>
+<span class="giallo-l"><span style="color: #F97583;">    if</span><span> verbose:</span></span>
+<span class="giallo-l"><span style="color: #79B8FF;">        print</span><span>(</span><span style="color: #9ECBFF;">&quot;done&quot;</span><span>,</span><span style="color: #79B8FF;"> len</span><span>(result))</span></span>
+<span class="giallo-l"><span style="color: #F97583;">    return</span><span> result</span></span></code></pre>
+    </figure>
+</div>
+
+</div>
+
+        </div>
+    </main>
+
+    <div class="img-zoom-overlay" id="img-zoom-overlay">
+        <img id="img-zoom-img" src="" alt="">
+    </div>
+    <script>
+        (function () {
+            var overlay = document.getElementById('img-zoom-overlay');
+            var overlayImg = document.getElementById('img-zoom-img');
+
+            function open(src, alt) {
+                overlayImg.src = src;
+                overlayImg.alt = alt || '';
+                overlay.classList.add('is-open');
+            }
+
+            function close() {
+                overlay.classList.remove('is-open');
+                overlayImg.src = '';
+            }
+
+            document.querySelectorAll('.post img').forEach(function (img) {
+                img.addEventListener('click', function () {
+                    open(img.currentSrc || img.src, img.alt);
+                });
+            });
+
+            overlay.addEventListener('click', close);
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape') close();
+            });
+        })();
+    </script>
+</body>
+
+</html>
