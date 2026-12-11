@@ -214,18 +214,6 @@ let w = xs.iter().map(|c| {
 
 Many more differences, some of them just matters of taste, are listed on [the separate page](https://spirali.github.io/apfmt/).
 
-### Speed
-
-All results were measured on a 16-core machine (`rustfmt 1.11.0`, best of three runs). With all threads, `cargo apfmt` is 2-4× faster than `cargo fmt`, because the work splits naturally by files.
-
-When each file is formatted by a separate process (`rustfmt` or `apfmt` reading stdin), one file after another, as an editor does when it formats on save, `apfmt` is faster too (1.0 = `rustfmt`, lower is better):
-
-<p class="center">
-<img src="benchmark-files.png" width="100%"/>
-</p>
-
-To be fair, this advantage comes largely from the cheaper startup of `apfmt`. On one thread, `apfmt` is 1.3-3× slower than `rustfmt` at the actual formatting. More measurements are in [Performance](#performance).
-
 ## How it works: splitting formatting from choosing the layout
 
 We start with a simplified version, close to the one described in *A Pretty Expressive Printer*. The extensions used in the real implementation of `apfmt` come later, in [Beyond the paper](#beyond-the-paper).
@@ -773,7 +761,15 @@ After the layout is chosen, a separate pass measures it and pads the marks. It a
 
 ### Real code
 
-The speed comparison is in [Speed](#speed). For completeness: `apfmt` spends about 30-40% of the time building the Doc and 20-30% in the resolver. A single `apfmt` process stays at 13-30 MB of peak memory, compared with about 40 MB for `rustfmt`.
+All results were measured on a 16-core machine (`rustfmt 1.11.0`, best of three runs). With all threads, `cargo apfmt` is 2-4× faster than `cargo fmt`, because the work splits naturally by files.
+
+When each file is formatted by a separate process (`rustfmt` or `apfmt` reading stdin), one file after another, as an editor does when it formats on save, `apfmt` is faster too (1.0 = `rustfmt`, lower is better):
+
+<p class="center">
+<img src="benchmark-files.png" width="100%"/>
+</p>
+
+To be fair, this advantage comes largely from the cheaper startup of `apfmt`. On one thread, `apfmt` is 1.3-3× slower than `rustfmt` at the actual formatting. For completeness: `apfmt` spends about 30-40% of the time building the Doc and 20-30% in the resolver. A single `apfmt` process stays at 13-30 MB of peak memory, compared with about 40 MB for `rustfmt`.
 
 Here are the absolute times, per file and with `cargo`:
 
