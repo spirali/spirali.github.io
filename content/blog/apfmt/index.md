@@ -3,13 +3,15 @@ title = "apfmt: A Pretty Expressive Rust formatter"
 date = 2026-12-11
 +++
 
+*Edit (2026-12-14): Small updates*
+
 A few months ago, I realized that I did not really know how code formatters work. So I started reading papers. I expected to find one classic paper from the 80s, with a standard approach that everybody uses with small tweaks. To my surprise, the best ideas turned out to be much younger.
 
 One of them was *A Pretty But Not Greedy Printer* (2017) [[paper]](https://doi.org/10.1145/3110250). Classic pretty printers, like Wadler's *prettier printer* and its many descendants, decide greedily from left to right: a group stays on one line if it fits there, and the choice is never revisited, even when it makes the rest of the code worse. This paper instead looks at all possible layouts at once and keeps only the useful ones (a Pareto frontier). I loved the idea and fell straight into the rabbit hole. Just for fun, I wrote a prototype of a Rust formatter based on it. Along the way, I noticed that translating the Rust syntax tree into its operators was a bit clumsy. Then I discovered *A Pretty Expressive Printer* (2023) [[paper]](https://arxiv.org/abs/2310.01530), which fit the job much better.
 
 The result is [**apfmt**](https://github.com/spirali/apfmt), a Rust formatter written from scratch and built on these ideas. I wrote it for fun and to learn, but it works much better than I expected:
 
-* It compares whole layouts instead of deciding by local rules, so better layout could be found.
+* It compares whole layouts instead of deciding by local rules, so it can find better layouts.
 * It keeps comments that `rustfmt` silently drops.
 * It gives up less often than `rustfmt`, and when it does, it tells you.
 * On my laptop (16 cores) `cargo apfmt` is 2-4× faster than `cargo fmt`, because it uses all threads. On one thread, the formatting itself is 1.3-3× slower.
@@ -34,7 +36,7 @@ The first part of this post shows how `apfmt` compares to `rustfmt`. The rest ex
   - If both are equally good and matching `rustfmt` is expensive, it stays as it is.
   - If the `apfmt` output is worse, it is a bug.
 
-The differences between `apfmt` and `rustfmt` are listed on [a separate page](https://spirali.github.io/apfmt/).
+The differences between `apfmt` and `rustfmt` are listed on [a separate page](https://spirali.github.io/apfmt/), which also covers the unstable 2027 style edition of `rustfmt`. For all the examples in this post, `rustfmt` gives the same output in the 2024 and 2027 style editions.
 
 `apfmt` also reads `rustfmt.toml` and follows its options where it can.
 
@@ -42,7 +44,7 @@ The differences between `apfmt` and `rustfmt` are listed on [a separate page](ht
 
 #### Comparing whole layouts
 
-`rustfmt` decides many things by local rules, without seeing how the rest of the statement turns out. A good example is the right side of `=`: `rustfmt` moves it to the next line when, on the line of `=`, its first line would end with `(`, `{` or `[`, and on the next line it would not. Here, that decision means that the chain no longer fits on one line, so it is broken before every element:
+`rustfmt` decides many things by local rules, without seeing how the rest of the statement turns out. A good example is the right side of `=`: `rustfmt` moves it to the next line when, on the line of `=`, its first line would end with `(`, `{` or `[`, and on the next line it would not. Here, that decision means that the chain no longer fits on one line, so it is broken before every element (the statement is inside a method, indented by 8 columns; at other indentations, `rustfmt` may choose a different layout):
 
 
 {% <code_tab label="apfmt"> %}
@@ -210,7 +212,7 @@ let w = xs.iter().map(|c| {
 ```
 {% </code_tab> %}
 
-`apfmt` gives up in fewer places than `rustfmt`: only on syntax it does not support yet (mostly nightly features, `try` blocks, an attribute on an expression, a comment after a leading `|` in a pattern). It copies such code with only the indentation adjusted, and it says so: each such place is reported as a warning, and `--unsupported error` turns it into an error. Like `rustfmt`, it leaves macro calls whose arguments are not ordinary expressions, `macro_rules!` matchers, and code under `#[rustfmt::skip]` as written, without a warning.
+`apfmt` gives up in fewer places than `rustfmt`: only on syntax it does not support yet (mostly nightly features, `try` blocks, an attribute on an expression, a comment after a leading `|` in a pattern). It copies such code with only the indentation adjusted, and it says so: each such place is reported as a warning, and `--unsupported error` turns it into an error. Like `rustfmt`, it leaves macro calls whose arguments are not ordinary expressions (except `cfg_select!`), `macro_rules!` matchers, and code under `#[rustfmt::skip]` as written, without a warning.
 
 Many more differences, some of them just matters of taste, are listed on [the separate page](https://spirali.github.io/apfmt/).
 
@@ -409,7 +411,7 @@ The paper covers the core: building the Doc and resolving it (the yellow boxes).
 </p>
 
 1. **Parse**: the source code is parsed into a syntax tree.
-2. **Normalize**: changes that are more than layout, like sorting `use` declarations. The result is again source code.
+2. **Normalize**: changes that are more than layout, like sorting `use` and `mod` declarations. The result is again source code.
 3. **Reparse**: if the normalization changed anything, the new source code is parsed again. Otherwise this step is skipped.
 4. **Build the Doc**: the syntax tree is translated into a Doc with all the possible layouts. This is the only step that knows the Rust formatting rules.
 5. **Resolve**: the resolver picks the best layout from the Doc.
@@ -420,7 +422,7 @@ Steps 4-7 run separately for each top-level item (a function, an `impl` block, .
 
 First, we need a syntax tree. I chose the parser of rust-analyzer: unlike the rustc parser, it keeps all comments in the tree. (Even so, comments were a big pain in the implementation, as we will see below.)
 
-Next comes normalization. Simple normalizations, like adding or removing trailing commas, fit nicely into the "pretty expressive" machinery, so they are done there. More complex ones, like sorting `use` declarations, need a separate step. Fortunately, they do not depend on any layout decision, so they can run before the Doc is built. Their output is again full source code, which is parsed again.
+Next comes normalization. Simple normalizations, like adding or removing trailing commas, fit nicely into the "pretty expressive" machinery, so they are done there. More complex ones, like sorting `use` and `mod` declarations, need a separate step. Fortunately, they do not depend on any layout decision, so they can run before the Doc is built. Their output is again full source code, which is parsed again.
 
 I have also added more Doc nodes (see below) and a richer cost. In the end, the cost has three parts:
 
@@ -761,7 +763,7 @@ After the layout is chosen, a separate pass measures it and pads the marks. It a
 
 ### Real code
 
-All results were measured on a 16-core machine (`rustfmt 1.11.0`, best of three runs). With all threads, `cargo apfmt` is 2-4× faster than `cargo fmt`, because the work splits naturally by files.
+All results were measured on a 16-core machine (`apfmt 0.1.0`, `rustfmt 1.11.0`, best of three runs). With all threads, `cargo apfmt` is 2-4× faster than `cargo fmt`, because the work splits naturally by files.
 
 When each file is formatted by a separate process (`rustfmt` or `apfmt` reading stdin), one file after another, as an editor does when it formats on save, `apfmt` is faster too (1.0 = `rustfmt`, lower is better):
 
@@ -802,10 +804,13 @@ For example, take `x.all(|a| x.all(|a| x.all(|a| x)))`, nested to depth *n*. Eac
 
 `apfmt` is experimental. I test it on a corpus of well-known open-source crates, and it works well there. But it is a young project, so some things may still be broken.
 
-Some nightly syntax is not supported yet. Code of every edition is parsed by the rules of its edition, but it is always formatted in the 2024 style edition (the `style_edition` option of `rustfmt` is ignored). So for a crate of an older edition, the output may differ from `rustfmt`, which by default uses the style edition of the crate. For example, the order of imports differs: `use x::{foo, Foo10, Foo2};` in the 2021 style, `use x::{Foo2, Foo10, foo};` in the 2024 style. Some less common `rustfmt` options are also ignored.
+Some nightly syntax is not supported yet. Code of every edition is parsed by the rules of its edition, but it is always formatted in the same style, based on the 2024 style edition (the `style_edition` option of `rustfmt` is ignored). So for a crate of an older edition, the output may differ from `rustfmt`, which by default uses the style edition of the crate. For example, the order of imports differs: `use x::{foo, Foo10, Foo2};` in the 2021 style, `use x::{Foo2, Foo10, foo};` in the 2024 style. Some less common `rustfmt` options are also ignored.
+
 
 ## Conclusion
 
 With a few small tweaks, the "pretty expressive" ideas work quite well for Rust, too.
 
-My original ambition went a bit further: I tried to solve macro formatting with a simple DSL, in which a macro could come with instructions on how its calls should be formatted. My experiments left me with mixed feelings, so I decided to finish `apfmt` without this feature, as a "normal" formatter. Today, `apfmt` formats macro calls only when their arguments look like ordinary Rust expressions, as `rustfmt` does.
+To be honest, I had hoped for cleaner rules for expressing the "taste" of formatting, together with simple machinery. In the end, the machinery is simple, but the rules that turn Rust into a Doc are much more complex than I expected. Still, I believe the approach is useful and makes the formatter simpler than it would be otherwise.
+
+My original ambition went a bit further: I tried to solve macro formatting with a simple DSL, in which a macro could come with instructions on how its calls should be formatted. My experiments left me with mixed feelings, so I decided to finish `apfmt` without this feature, as a "normal" formatter. Today, `apfmt` formats macro calls only when their arguments look like ordinary Rust expressions, as `rustfmt` does. The only exception is `cfg_select!`, a macro of the standard library with its own syntax.
