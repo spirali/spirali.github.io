@@ -302,6 +302,10 @@ pre {
 
 .post table {
     border-collapse: collapse;
+    /* scroll wide tables horizontally instead of widening the page on mobile */
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
 }
 
 .post th,
