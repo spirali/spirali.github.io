@@ -1,0 +1,29 @@
+digraph {
+  rankdir=LR; nodesep=0.25; ranksep=0.3; dpi=150;
+  node [fontname="sans-serif", fontsize=11, shape=box, style="rounded,filled", fillcolor=white];
+  edge [fontname="sans-serif", fontsize=9, color="#555555", fontcolor="#555555"];
+
+  src [label="source\ncode", shape=plaintext, style=""];
+  parse [label="1. Parse"];
+  normalize [label="2. Normalize"];
+  reparse [label="3. Reparse"];
+  subgraph cluster_item {
+    label="for each top-level item"; labeljust=l; fontname="sans-serif"; fontsize=9;
+    fontcolor="#555555"; style="dashed,rounded"; color="#999999";
+    build [label="4. Build\nthe Doc", fillcolor=gold];
+    resolve [label="5. Resolve", fillcolor=gold];
+    align [label="6. Align\ncomments"];
+    output [label="7. Output"];
+  }
+  out [label="formatted\ncode", shape=plaintext, style=""];
+
+  src -> parse;
+  parse -> normalize [label="syntax\ntree"];
+  normalize -> reparse [label="source\ncode"];
+  reparse -> build [label="syntax\ntree"];
+  normalize -> build [label="nothing\nchanged", style=dashed];
+  build -> resolve [label="Doc"];
+  resolve -> align [label="best\nlayout"];
+  align -> output;
+  output -> out;
+}

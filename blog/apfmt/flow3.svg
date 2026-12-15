@@ -1,0 +1,199 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="1650" viewBox="0 0 620 1650" font-family="'DejaVu Sans', Verdana, Arial, sans-serif">
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1 L9 5 L1 9 z" fill="#1f2933"/></marker>
+<marker id="at" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1 L9 5 L1 9 z" fill="#0f8a7e"/></marker>
+<marker id="ap" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1 L9 5 L1 9 z" fill="#7a4fc4"/></marker>
+<marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1 L9 5 L1 9 z" fill="#6b7785"/></marker>
+<linearGradient id="stage" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f6f9"/><stop offset="1" stop-color="#e9edf3"/></linearGradient>
+</defs>
+<rect width="620" height="1650" rx="14" fill="#ffffff"/>
+<text x="36" y="48" font-size="13" fill="#6b7785" text-anchor="start" font-weight="bold" letter-spacing="1.5">SOURCE CODE</text>
+<text x="330" y="50" font-size="30" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" fill="#1f2933" text-anchor="middle" xml:space="preserve">f<tspan fill="#c8661f">(</tspan> 1,  2 <tspan fill="#c8661f">)</tspan></text>
+<line x1="330" y1="78" x2="330" y2="135" stroke="#1f2933" stroke-width="2.5" marker-end="url(#ah)"/>
+<rect x="346" y="95.0" width="80" height="26" rx="13" fill="#1f2933"/>
+<text x="386.0" y="113.0" font-size="14" fill="#fff" text-anchor="middle" font-weight="bold" >Parser</text>
+<text x="36" y="176" font-size="13" fill="#6b7785" text-anchor="start" font-weight="bold" letter-spacing="1.5">AST</text>
+<rect x="190" y="158" width="98" height="26" rx="5" fill="url(#stage)" stroke="#aab4c2" stroke-width="1.2"/>
+<text x="239.0" y="175.5" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" >CALL_EXPR</text>
+<rect x="220" y="194" width="56" height="26" rx="5" fill="url(#stage)" stroke="#aab4c2" stroke-width="1.2"/>
+<text x="248.0" y="211.5" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" >PATH</text>
+<rect x="308" y="194" width="120" height="26" rx="5" fill="url(#stage)" stroke="#aab4c2" stroke-width="1.2"/>
+<text x="368.0" y="211.5" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" >PATH_SEGMENT</text>
+<rect x="458" y="194" width="88" height="26" rx="5" fill="url(#stage)" stroke="#aab4c2" stroke-width="1.2"/>
+<text x="502.0" y="211.5" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" >NAME_REF</text>
+<path d="M276 207 H308 M428 207 H458" stroke="#aab4c2" stroke-width="1.4"/>
+<rect x="220" y="230" width="82" height="26" rx="5" fill="url(#stage)" stroke="#aab4c2" stroke-width="1.2"/>
+<text x="261.0" y="247.5" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" >ARG_LIST</text>
+<rect x="250" y="266" width="82" height="26" rx="5" fill="url(#stage)" stroke="#aab4c2" stroke-width="1.2"/>
+<text x="291.0" y="283.5" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" >L_PAREN</text>
+<rect x="250" y="302" width="98" height="26" rx="5" fill="url(#stage)" stroke="#aab4c2" stroke-width="1.2"/>
+<text x="299.0" y="319.5" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" >LITERAL 1</text>
+<text x="256" y="352" font-size="18" fill="#6b7785" text-anchor="start" font-weight="normal" >…</text>
+<path d="M202 184 V207 H220" fill="none" stroke="#aab4c2" stroke-width="1.4"/>
+<path d="M202 184 V243 H220" fill="none" stroke="#aab4c2" stroke-width="1.4"/>
+<path d="M232 256 V279 H250 M232 279 V315 H250" fill="none" stroke="#aab4c2" stroke-width="1.4"/>
+<line x1="330" y1="372" x2="330" y2="429" stroke="#1f2933" stroke-width="2.5" marker-end="url(#ah)"/>
+<rect x="346" y="389.0" width="107" height="26" rx="13" fill="#1f2933"/>
+<text x="399.5" y="407.0" font-size="14" fill="#fff" text-anchor="middle" font-weight="bold" >Formatter</text>
+<text x="36" y="470" font-size="13" fill="#6b7785" text-anchor="start" font-weight="bold" letter-spacing="1.5">DOC</text>
+<path d="M310 524 L150 573" fill="none" stroke="#6b7785" stroke-width="1.8" marker-end="url(#ag)"/>
+<path d="M310 524 L222 573" fill="none" stroke="#6b7785" stroke-width="1.8" marker-end="url(#ag)"/>
+<path d="M330 524 L330 568" fill="none" stroke="#6b7785" stroke-width="1.8" marker-end="url(#ag)"/>
+<path d="M350 524 L500 573" fill="none" stroke="#6b7785" stroke-width="1.8" marker-end="url(#ag)"/>
+<path d="M344 614 L470 658" fill="none" stroke="#0f8a7e" stroke-width="1.8" marker-end="url(#at)"/>
+<path d="M316 614 L190 659" fill="none" stroke="#7a4fc4" stroke-width="1.8" marker-end="url(#ap)"/>
+<path d="M190 691 L190 728" fill="none" stroke="#7a4fc4" stroke-width="1.8" marker-end="url(#ap)"/>
+<path d="M444 692 C444 767.5, 200 767.5, 200 841" fill="none" stroke="#0f8a7e" stroke-width="1.8" marker-end="url(#at)"/>
+<path d="M461 692 C461 767.5, 290 767.5, 290 841" fill="none" stroke="#0f8a7e" stroke-width="1.8" marker-end="url(#at)"/>
+<path d="M479 692 C479 767.5, 470 767.5, 470 841" fill="none" stroke="#0f8a7e" stroke-width="1.8" marker-end="url(#at)"/>
+<path d="M496 692 C496 767.5, 380 767.5, 380 841" fill="none" stroke="#0f8a7e" stroke-width="1.8" marker-end="url(#at)"/>
+<path d="M160 762 L94 841" fill="none" stroke="#7a4fc4" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#ap)"/>
+<path d="M172 762 L200 841" fill="none" stroke="#7a4fc4" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#ap)"/>
+<path d="M184 762 L282 841" fill="none" stroke="#7a4fc4" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#ap)"/>
+<path d="M196 762 L106 841" fill="none" stroke="#7a4fc4" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#ap)"/>
+<path d="M208 762 L380 841" fill="none" stroke="#7a4fc4" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#ap)"/>
+<path d="M220 762 L298 841" fill="none" stroke="#7a4fc4" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#ap)"/>
+<rect x="289.5" y="494.5" width="84" height="32" rx="10" fill="#1f2933" opacity="0.13"/>
+<rect x="288.0" y="492.0" width="84" height="32" rx="10" fill="#ffffff" stroke="#1f2933" stroke-width="1.8"/>
+<text x="330" y="513" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" >Concat</text>
+<rect x="127.5" y="577.5" width="48" height="34" rx="5" fill="#1f2933" opacity="0.13"/>
+<rect x="126.0" y="575.0" width="48" height="34" rx="5" fill="#d6f5e6" stroke="#2f9e6e" stroke-width="1.8"/>
+<text x="150" y="597" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" >"f"</text>
+<rect x="199.5" y="577.5" width="48" height="34" rx="5" fill="#1f2933" opacity="0.13"/>
+<rect x="198.0" y="575.0" width="48" height="34" rx="5" fill="#d6f5e6" stroke="#2f9e6e" stroke-width="1.8"/>
+<text x="222" y="597" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" >"("</text>
+<rect x="477.5" y="577.5" width="48" height="34" rx="5" fill="#1f2933" opacity="0.13"/>
+<rect x="476.0" y="575.0" width="48" height="34" rx="5" fill="#d6f5e6" stroke="#2f9e6e" stroke-width="1.8"/>
+<text x="500" y="597" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" >")"</text>
+<polygon points="330,568 368,592 330,616 292,592" fill="#fbe7a1" stroke="#c99700" stroke-width="1.8"/>
+<text x="330" y="597" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" >Alt</text>
+<rect x="429.5" y="662.5" width="84" height="32" rx="10" fill="#1f2933" opacity="0.13"/>
+<rect x="428.0" y="660.0" width="84" height="32" rx="10" fill="#ffffff" stroke="#1f2933" stroke-width="1.8"/>
+<text x="470" y="681" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" >Concat</text>
+<rect x="156.5" y="662.5" width="70" height="32" rx="6" fill="#1f2933" opacity="0.13"/>
+<rect x="155.0" y="660.0" width="70" height="32" rx="6" fill="#dfe6d8" stroke="#7d8f6c" stroke-width="1.8"/>
+<text x="190" y="681" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" >Nest</text>
+<rect x="149.5" y="732.5" width="84" height="32" rx="10" fill="#1f2933" opacity="0.13"/>
+<rect x="148.0" y="730.0" width="84" height="32" rx="10" fill="#ffffff" stroke="#1f2933" stroke-width="1.8"/>
+<text x="190" y="751" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" >Concat</text>
+<rect x="177.5" y="845.5" width="48" height="34" rx="5" fill="#1f2933" opacity="0.13"/>
+<rect x="176.0" y="843.0" width="48" height="34" rx="5" fill="#d6f5e6" stroke="#2f9e6e" stroke-width="1.8"/>
+<text x="200" y="865" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" >"1"</text>
+<rect x="267.5" y="845.5" width="48" height="34" rx="5" fill="#1f2933" opacity="0.13"/>
+<rect x="266.0" y="843.0" width="48" height="34" rx="5" fill="#d6f5e6" stroke="#2f9e6e" stroke-width="1.8"/>
+<text x="290" y="865" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" >","</text>
+<rect x="357.5" y="845.5" width="48" height="34" rx="5" fill="#1f2933" opacity="0.13"/>
+<rect x="356.0" y="843.0" width="48" height="34" rx="5" fill="#d6f5e6" stroke="#2f9e6e" stroke-width="1.8"/>
+<text x="380" y="865" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" >"2"</text>
+<rect x="447.5" y="845.5" width="48" height="34" rx="5" fill="#1f2933" opacity="0.13"/>
+<rect x="446.0" y="843.0" width="48" height="34" rx="5" fill="#d6f5e6" stroke="#2f9e6e" stroke-width="1.8"/>
+<text x="470" y="865" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" >" "</text>
+<rect x="77.5" y="845.5" width="48" height="34" rx="5" fill="#1f2933" opacity="0.13"/>
+<rect x="76.0" y="843.0" width="48" height="34" rx="5" fill="#ffdbe8" stroke="#d6336c" stroke-width="1.8"/>
+<text x="100" y="865" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" >\n</text>
+<text x="556" y="674" font-size="12" fill="#0f8a7e" text-anchor="middle" font-weight="bold" >flat</text>
+<text x="556" y="690" font-size="11" fill="#0f8a7e" text-anchor="middle" font-weight="normal" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" >f(1, 2)</text>
+<text x="60" y="674" font-size="12" fill="#7a4fc4" text-anchor="middle" font-weight="bold" >broken</text>
+<text x="60" y="690" font-size="11" fill="#7a4fc4" text-anchor="middle" font-weight="normal" >one per line</text>
+<text x="330" y="908" font-size="12" fill="#6b7785" text-anchor="middle" font-weight="normal" font-style="italic">leaves are shared: the Doc is a DAG</text>
+<line x1="330" y1="926" x2="330" y2="975" stroke="#1f2933" stroke-width="2.5" marker-end="url(#ah)"/>
+<rect x="346" y="939.0" width="80" height="26" rx="13" fill="#1f2933"/>
+<text x="386.0" y="957.0" font-size="14" fill="#fff" text-anchor="middle" font-weight="bold" >Solver</text>
+<text x="36" y="1018" font-size="13" fill="#6b7785" text-anchor="start" font-weight="bold" letter-spacing="1.5">LAYOUT SET</text>
+<text x="260" y="1018" font-size="12" fill="#6b7785" text-anchor="start" font-weight="normal" font-style="italic">list of layouts, the Pareto frontier</text>
+<rect x="36" y="1036" width="548" height="190" rx="10" fill="#e8f6f4" stroke="#0f8a7e" stroke-width="1.8"/>
+<rect x="50" y="1080" width="150" height="100" rx="8" fill="#ffffff" stroke="#0f8a7e" stroke-width="1.2"/>
+<text x="62" y="1100" font-size="12" fill="#0f8a7e" text-anchor="start" font-weight="bold" >Measure</text>
+<text x="62" y="1124" font-size="12" fill="#6b7785" text-anchor="start" font-weight="normal" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" >last</text>
+<text x="188" y="1124" font-size="12" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" >7</text>
+<text x="62" y="1144" font-size="12" fill="#6b7785" text-anchor="start" font-weight="normal" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" >overflow</text>
+<text x="188" y="1144" font-size="12" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" >0</text>
+<text x="62" y="1164" font-size="12" fill="#6b7785" text-anchor="start" font-weight="normal" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" >lines</text>
+<text x="188" y="1164" font-size="12" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" >1</text>
+<text x="222" y="1066" font-size="12" fill="#0f8a7e" text-anchor="start" font-weight="bold" >Content</text>
+<line x1="284.0" y1="1171" x2="262.0" y2="1185" stroke="#6b7785" stroke-width="1.3"/>
+<line x1="284.0" y1="1171" x2="306.0" y2="1185" stroke="#6b7785" stroke-width="1.3"/>
+<line x1="372.0" y1="1171" x2="350.0" y2="1185" stroke="#6b7785" stroke-width="1.3"/>
+<line x1="372.0" y1="1171" x2="394.0" y2="1185" stroke="#6b7785" stroke-width="1.3"/>
+<line x1="328.0" y1="1135" x2="284.0" y2="1149" stroke="#6b7785" stroke-width="1.3"/>
+<line x1="328.0" y1="1135" x2="372.0" y2="1149" stroke="#6b7785" stroke-width="1.3"/>
+<line x1="460.0" y1="1171" x2="438.0" y2="1185" stroke="#6b7785" stroke-width="1.3"/>
+<line x1="460.0" y1="1171" x2="482.0" y2="1185" stroke="#6b7785" stroke-width="1.3"/>
+<line x1="493.0" y1="1135" x2="460.0" y2="1149" stroke="#6b7785" stroke-width="1.3"/>
+<line x1="493.0" y1="1135" x2="526.0" y2="1185" stroke="#6b7785" stroke-width="1.3"/>
+<line x1="410.5" y1="1099" x2="328.0" y2="1113" stroke="#6b7785" stroke-width="1.3"/>
+<line x1="410.5" y1="1099" x2="493.0" y2="1113" stroke="#6b7785" stroke-width="1.3"/>
+<rect x="245.0" y="1185" width="34" height="22" rx="4" fill="#d6f5e6" stroke="#2f9e6e" stroke-width="1.4"/>
+<text x="262" y="1200" font-size="10.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" >"f"</text>
+<rect x="289.0" y="1185" width="34" height="22" rx="4" fill="#d6f5e6" stroke="#2f9e6e" stroke-width="1.4"/>
+<text x="306" y="1200" font-size="10.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" >"("</text>
+<rect x="258.0" y="1149" width="52" height="22" rx="6" fill="#ffffff" stroke="#1f2933" stroke-width="1.4"/>
+<text x="284.0" y="1164" font-size="10.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" >Concat</text>
+<rect x="333.0" y="1185" width="34" height="22" rx="4" fill="#d6f5e6" stroke="#2f9e6e" stroke-width="1.4"/>
+<text x="350" y="1200" font-size="10.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" >"1"</text>
+<rect x="377.0" y="1185" width="34" height="22" rx="4" fill="#d6f5e6" stroke="#2f9e6e" stroke-width="1.4"/>
+<text x="394" y="1200" font-size="10.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" >","</text>
+<rect x="346.0" y="1149" width="52" height="22" rx="6" fill="#ffffff" stroke="#1f2933" stroke-width="1.4"/>
+<text x="372.0" y="1164" font-size="10.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" >Concat</text>
+<rect x="302.0" y="1113" width="52" height="22" rx="6" fill="#ffffff" stroke="#1f2933" stroke-width="1.4"/>
+<text x="328.0" y="1128" font-size="10.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" >Concat</text>
+<rect x="421.0" y="1185" width="34" height="22" rx="4" fill="#d6f5e6" stroke="#2f9e6e" stroke-width="1.4"/>
+<text x="438" y="1200" font-size="10.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" >" "</text>
+<rect x="465.0" y="1185" width="34" height="22" rx="4" fill="#d6f5e6" stroke="#2f9e6e" stroke-width="1.4"/>
+<text x="482" y="1200" font-size="10.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" >"2"</text>
+<rect x="434.0" y="1149" width="52" height="22" rx="6" fill="#ffffff" stroke="#1f2933" stroke-width="1.4"/>
+<text x="460.0" y="1164" font-size="10.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" >Concat</text>
+<rect x="509.0" y="1185" width="34" height="22" rx="4" fill="#d6f5e6" stroke="#2f9e6e" stroke-width="1.4"/>
+<text x="526" y="1200" font-size="10.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" >")"</text>
+<rect x="467.0" y="1113" width="52" height="22" rx="6" fill="#ffffff" stroke="#1f2933" stroke-width="1.4"/>
+<text x="493.0" y="1128" font-size="10.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" >Concat</text>
+<rect x="384.5" y="1077" width="52" height="22" rx="6" fill="#ffffff" stroke="#1f2933" stroke-width="1.4"/>
+<text x="410.5" y="1092" font-size="10.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" >Concat</text>
+<text x="570" y="1064" font-size="11" fill="#0f8a7e" text-anchor="end" font-weight="bold" >best rank</text>
+<rect x="36" y="1242" width="548" height="190" rx="10" fill="#f1ecfa" stroke="#7a4fc4" stroke-width="1.8"/>
+<rect x="50" y="1286" width="150" height="100" rx="8" fill="#ffffff" stroke="#7a4fc4" stroke-width="1.2"/>
+<text x="62" y="1306" font-size="12" fill="#7a4fc4" text-anchor="start" font-weight="bold" >Measure</text>
+<text x="62" y="1330" font-size="12" fill="#6b7785" text-anchor="start" font-weight="normal" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" >last</text>
+<text x="188" y="1330" font-size="12" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" >1</text>
+<text x="62" y="1350" font-size="12" fill="#6b7785" text-anchor="start" font-weight="normal" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" >overflow</text>
+<text x="188" y="1350" font-size="12" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" >0</text>
+<text x="62" y="1370" font-size="12" fill="#6b7785" text-anchor="start" font-weight="normal" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" >lines</text>
+<text x="188" y="1370" font-size="12" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" >4</text>
+<text x="222" y="1272" font-size="12" fill="#7a4fc4" text-anchor="start" font-weight="bold" >Content</text>
+<line x1="284.0" y1="1341" x2="262.0" y2="1391" stroke="#6b7785" stroke-width="1.3"/>
+<line x1="284.0" y1="1341" x2="306.0" y2="1391" stroke="#6b7785" stroke-width="1.3"/>
+<line x1="350.0" y1="1377" x2="350.0" y2="1391" stroke="#6b7785" stroke-width="1.3"/>
+<line x1="416.0" y1="1377" x2="394.0" y2="1391" stroke="#6b7785" stroke-width="1.3"/>
+<line x1="416.0" y1="1377" x2="438.0" y2="1391" stroke="#6b7785" stroke-width="1.3"/>
+<line x1="383.0" y1="1341" x2="350.0" y2="1355" stroke="#6b7785" stroke-width="1.3"/>
+<line x1="383.0" y1="1341" x2="416.0" y2="1355" stroke="#6b7785" stroke-width="1.3"/>
+<line x1="333.5" y1="1305" x2="284.0" y2="1319" stroke="#6b7785" stroke-width="1.3"/>
+<line x1="333.5" y1="1305" x2="383.0" y2="1319" stroke="#6b7785" stroke-width="1.3"/>
+<rect x="245.0" y="1391" width="34" height="22" rx="4" fill="#d6f5e6" stroke="#2f9e6e" stroke-width="1.4"/>
+<text x="262" y="1406" font-size="10.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" >"f"</text>
+<rect x="289.0" y="1391" width="34" height="22" rx="4" fill="#d6f5e6" stroke="#2f9e6e" stroke-width="1.4"/>
+<text x="306" y="1406" font-size="10.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" >"("</text>
+<rect x="258.0" y="1319" width="52" height="22" rx="6" fill="#ffffff" stroke="#1f2933" stroke-width="1.4"/>
+<text x="284.0" y="1334" font-size="10.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" >Concat</text>
+<rect x="333.0" y="1391" width="34" height="22" rx="4" fill="#d6f5e6" stroke="#2f9e6e" stroke-width="1.4"/>
+<text x="350" y="1406" font-size="10.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" >…</text>
+<rect x="319.0" y="1355" width="62" height="22" rx="6" fill="#dfe6d8" stroke="#7d8f6c" stroke-width="1.4"/>
+<text x="350.0" y="1370" font-size="10.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" >Indent 4</text>
+<rect x="377.0" y="1391" width="34" height="22" rx="4" fill="#ffdbe8" stroke="#d6336c" stroke-width="1.4"/>
+<text x="394" y="1406" font-size="10.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" >\n</text>
+<rect x="421.0" y="1391" width="34" height="22" rx="4" fill="#d6f5e6" stroke="#2f9e6e" stroke-width="1.4"/>
+<text x="438" y="1406" font-size="10.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" >")"</text>
+<rect x="390.0" y="1355" width="52" height="22" rx="6" fill="#ffffff" stroke="#1f2933" stroke-width="1.4"/>
+<text x="416.0" y="1370" font-size="10.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" >Concat</text>
+<rect x="357.0" y="1319" width="52" height="22" rx="6" fill="#ffffff" stroke="#1f2933" stroke-width="1.4"/>
+<text x="383.0" y="1334" font-size="10.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" >Concat</text>
+<rect x="307.5" y="1283" width="52" height="22" rx="6" fill="#ffffff" stroke="#1f2933" stroke-width="1.4"/>
+<text x="333.5" y="1298" font-size="10.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" >Concat</text>
+<text x="570" y="1270" font-size="11" fill="#7a4fc4" text-anchor="end" font-weight="bold" >shorter last line</text>
+<line x1="330" y1="1450" x2="330" y2="1509" stroke="#1f2933" stroke-width="2.5" marker-end="url(#ah)"/>
+<rect x="346" y="1468.0" width="125" height="26" rx="13" fill="#1f2933"/>
+<text x="408.5" y="1486.0" font-size="14" fill="#fff" text-anchor="middle" font-weight="bold" >Best layout</text>
+<text x="330" y="1582" font-size="30" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" fill="#1f2933" text-anchor="middle" xml:space="preserve">f<tspan fill="#c8661f">(</tspan>1, 2<tspan fill="#c8661f">)</tspan></text>
+<text x="36" y="1576" font-size="13" fill="#6b7785" text-anchor="start" font-weight="bold" letter-spacing="1.5">FORMATTED</text>
+<text x="36" y="1592" font-size="13" fill="#6b7785" text-anchor="start" font-weight="bold" letter-spacing="1.5">SOURCE CODE</text>
+</svg>

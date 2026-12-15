@@ -1,0 +1,20 @@
+digraph {
+  rankdir=TB; node [fontname="monospace", fontsize=12, style=filled, fillcolor=white]; edge [fontname="monospace", fontsize=10];
+  c [label="Concat", shape=ellipse];
+  f [label="\"f\"", shape=box, fillcolor=lightblue];
+  a [label="Alt", shape=diamond, fillcolor=gold];
+  c -> f; c -> a;
+  flat [label="Concat", shape=ellipse];
+  broken [label="Concat", shape=ellipse];
+  a -> flat [label="one line"]; a -> broken [label="broken"];
+  flat -> o1 ; flat -> list; flat -> c1;
+  o1 [label="\"(\"", shape=box, fillcolor=lightblue]; c1 [label="\")\"", shape=box, fillcolor=lightblue];
+  list [label="\"1, 2, 3\"", shape=box, fillcolor=lightblue];
+  broken -> o2; broken -> nest; broken -> nl2; broken -> c2;
+  o2 [label="\"(\"", shape=box, fillcolor=lightblue]; c2 [label="\")\"", shape=box, fillcolor=lightblue];
+  nest [label="Nest +4", shape=ellipse];
+  nl2 [label="newline", shape=box, fillcolor=lightyellow];
+  nest -> nl1; nest -> items;
+  nl1 [label="newline", shape=box, fillcolor=lightyellow];
+  items [label="\"1,\" newline \"2,\" newline \"3,\"", shape=box, fillcolor=lightblue];
+}
